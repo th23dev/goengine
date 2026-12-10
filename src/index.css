@@ -28,7 +28,16 @@
     @apply box-border;
   }
   html {
-    @apply scroll-smooth scroll-pt-[100px] motion-reduce:scroll-auto;
+    @apply scroll-smooth scroll-pt-25 motion-reduce:scroll-auto;
+  }
+  /* Goengine's scrollbar is a slim studio ruler: paper track, fine ticks,
+     and a red enamel slider that echoes the site's chapter progress. */
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
   }
   body {
     @apply m-0 bg-paper text-ink;
@@ -81,6 +90,114 @@
   }
 }
 
+/* A custom, draggable studio ruler replaces OS scrollbars (which some systems
+   hide entirely). Its red slider tracks the page while the ticks stay fixed. */
+.scroll-ruler {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 0 auto;
+  width: 48px;
+  color: #514a43;
+  background: linear-gradient(90deg, transparent 0 25px, #eeeae3 25px 100%);
+  border-left: 1px solid transparent;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+  opacity: .12;
+  transform: translateX(18px);
+  transition: opacity .22s ease, transform .22s ease, border-color .22s ease;
+}
+.scroll-ruler.is-near,
+.scroll-ruler:focus-visible,
+.scroll-ruler:active {
+  opacity: 1;
+  transform: translateX(0);
+  border-left-color: #d9d3c9;
+}
+.scroll-ruler::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 25px;
+  background: repeating-linear-gradient(to bottom, #514a4370 0 1px, transparent 1px 10px);
+  mask-image: linear-gradient(to right, transparent 0 8px, #000 8px 100%);
+  pointer-events: none;
+}
+.scroll-ruler-label {
+  position: absolute;
+  left: 1px;
+  z-index: 2;
+  width: 23px;
+  text-align: center;
+  font: 700 7px/1.2 "DM Sans", sans-serif;
+  letter-spacing: .4px;
+  color: #625b52;
+  pointer-events: none;
+}
+.scroll-ruler-label b { display: block; color: var(--accent); font-size: 9px; }
+.scroll-ruler-label-top { top: 8px; }
+.scroll-ruler-label-bottom { bottom: 8px; }
+.scroll-ruler-scale {
+  position: absolute;
+  inset: 42px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.scroll-ruler-tick { display: flex; align-items: center; gap: 3px; height: 8px; }
+.scroll-ruler-tick i { display: block; width: 7px; height: 1px; margin-left: 25px; background: #625b52; }
+.scroll-ruler-tick:nth-child(odd) i { width: 12px; background: #514a43; }
+.scroll-ruler-tick b { font: 600 7px/1 "DM Sans", sans-serif; color: #625b52; }
+.scroll-ruler-thumb {
+  position: absolute;
+  left: 26px;
+  right: 3px;
+  min-height: 44px;
+  z-index: 1;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #e45a40, #b92b1b);
+  box-shadow: 0 2px 8px #8f211733, inset 0 0 0 1px #8f211755;
+  transition: background-color .2s ease, left .22s ease;
+}
+.scroll-ruler-thumb::before,
+.scroll-ruler-thumb::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 1px;
+  background: #fff9;
+}
+.scroll-ruler-thumb::before { top: 5px; }
+.scroll-ruler-thumb::after { bottom: 5px; }
+.scroll-ruler-thumb i {
+  position: absolute;
+  inset: 50% 3px auto;
+  height: 8px;
+  transform: translateY(-50%);
+  border-block: 1px solid #fff9;
+}
+.scroll-ruler:hover .scroll-ruler-thumb,
+.scroll-ruler:focus-visible .scroll-ruler-thumb { background: #b92b1b; }
+.scroll-ruler:focus-visible { outline: 2px solid #d93622; outline-offset: -2px; }
+@media (max-width: 650px) {
+  .scroll-ruler { width: 30px; background: linear-gradient(90deg, transparent 0 15px, #eeeae3 15px 100%); transform: translateX(12px); }
+  .scroll-ruler::before { inset-inline-start: 15px; }
+  .scroll-ruler.is-near,
+  .scroll-ruler:focus-visible,
+  .scroll-ruler:active { transform: translateX(0); }
+  .scroll-ruler-label { display: none; }
+  .scroll-ruler-scale { inset-block: 12px; }
+  .scroll-ruler-tick i { margin-left: 15px; width: 5px; }
+  .scroll-ruler-tick:nth-child(odd) i { width: 8px; }
+  .scroll-ruler-tick b { font-size: 6px; }
+  .scroll-ruler-thumb { left: 16px; right: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-ruler,
+  .scroll-ruler-thumb { transition: none; }
+}
+
 /* Custom trajectories; activation and timing are Tailwind utilities in the JSX. */
 @keyframes enter {
   from {
@@ -131,7 +248,8 @@
 @keyframes whatsapp-dim { from { opacity: 0; } to { opacity: 1; } }
 
 .about-principle-card {
-  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background-color .3s ease;
+  --hover-transitions: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background-color .3s ease;
+  transition: var(--hover-transitions);
 }
 .about-principle-card:hover {
   transform: translateY(-5px) rotate(-1deg);

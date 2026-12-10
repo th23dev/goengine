@@ -1,0 +1,59 @@
+.service-scene {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  height: 570px;
+  --scene-progress: 1;
+}
+.service-narrative, .service-story, .service-story-copy { min-width: 0; }
+.service-pinned .service-scene { position: absolute; height: 100%; }
+.scene-preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+.scene-preview .service-device {
+  box-shadow: 0 35px 48px -25px #352b3155, 0 8px 0 -3px #ddd6cc, 0 0 0 1px #17171918;
+}
+.scene-landing .service-browser { width: 90%; margin-right: 6%; rotate: -3deg; scale: .9; }
+.scene-mobile .service-phone {
+  width: 39%; margin-right: 18%; rotate: -7deg;
+  border: 1cqw solid #252629; border-radius: 6cqw;
+  background: #f8f9fb;
+  box-shadow: 1.2cqw 1.4cqw 0 #141416, 2cqw 4cqw 5cqw -2cqw #292c3040;
+}
+.scene-desktop .service-desktop { width: 86%; margin-bottom: 6%; rotate: 2deg; border: .7cqw solid #292c30; border-radius: 2cqw; }
+.scene-blueprint { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.blueprint-guide { stroke: #c8b8a7; stroke-width: 1.5; stroke-dasharray: 5 7; }
+.blueprint-accent { stroke: #d93622; stroke-width: 14; stroke-linecap: square; }
+.blueprint-node { fill: #d93622; stroke: #f8f7f4; stroke-width: 5; }
+.scene-responsive-page, .mk-session-detail, .mk-now-playing {
+  position: absolute;
+  z-index: 1;
+  box-shadow: 0 25px 35px -16px #352b3166, 0 5px 0 #171719;
+  box-sizing: border-box;
+}
+.scene-responsive-page {
+  right: 2%;
+  bottom: 4%;
+  width: 23%;
+  padding: 2cqw;
+  border: .65cqw solid #292c30;
+  border-radius: 3.5cqw;
+  background: #f8f5ed;
+  transform: rotate(8deg);
+}
+.responsive-speaker { width: 38%; height: .65cqw; border-radius: 2cqw; background: #292c30; margin: -.6cqw auto 2cqw; }
+.responsive-home { width: 40%; height: .5cqw; border-radius: 1cqw; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-responsive-page, .mk-session-detail, .mk-now-playing { transition: translate .8s cubic-bezier(.22,1,.36,1), opacity .6s ease; }
+  .service-pinned .service-scene[data-active="false"] :is(.scene-responsive-page, .mk-session-detail, .mk-now-playing) { translate: 0 28px; opacity: 0; }
+  .service-pinned .service-scene[data-active="true"] :is(.scene-responsive-page, .mk-session-detail, .mk-now-playing) { translate: 0 0; opacity: 1; }
+}
+@media (max-width: 760px) {
+  .service-story { grid-template-columns: minmax(0, 1fr); }
+  .service-narrative .service-scene { height: auto; }
+  .scene-responsive-page { bottom: 8%; }
+}

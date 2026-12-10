@@ -1,0 +1,8 @@
+/* Illustrative product interfaces; all dimensions follow the scene width. */
+.mk-window { overflow: hidden; border-radius: 1.5cqw; background: #111; color: #faf9f6; }
+.mk-window-bar { display: flex; align-items: center; gap: .65cqw; height: 3.5cqw; padding-inline: 1.5cqw; background: #242426; }
+.mk-window-bar > i { width: .65cqw; height: .65cqw; border-radius: 50%; background: #fd786a; }
+.mk-window-bar > i:nth-child(2) { background: #e8c964; }
+.mk-window-bar > i:nth-child(3) { background: #9ac6a1; }
+.mk-window-bar > span { margin: auto; padding-right: 4cqw; font-size: .95cqw; color: #aaa; }
+.scene-mobile .service-phone { overflow: hidden; background: #f9f9f5; }

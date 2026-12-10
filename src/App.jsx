@@ -13,6 +13,7 @@ import About from "./components/sections/About";
 import useMotion from "./hooks/useMotion";
 import usePageLoading from "./hooks/usePageLoading";
 import PageSkeleton from "./components/ui/PageSkeleton";
+import ScrollRuler from "./components/ui/ScrollRuler";
 export default function App() {
   const loading = usePageLoading();
   useMotion(!loading);
@@ -39,6 +40,7 @@ export default function App() {
         <Contact onStartProject={openWhatsApp} />
       </main>
       <Footer onStartProject={openWhatsApp} />
+      <ScrollRuler />
       <WhatsAppFloating onClick={openWhatsApp} />
       </div>
       {whatsappOpen && (

@@ -1,0 +1,36 @@
+.platform-showcase { margin: 56px 0 0; }
+.platform-stage { container-type: inline-size; position: relative; aspect-ratio: 1.75 / 1; text-align: left; isolation: isolate; }
+.platform-shadow { position: absolute; width: 85%; left: 8%; bottom: 5%; height: 7%; background: #22232315; filter: blur(18px); border-radius: 50%; }
+.device-monitor { position: absolute; width: 66%; left: 20%; top: 0; }
+.monitor-frame { background: linear-gradient(135deg,#54565a,#202226 45%,#3f4144); padding: 1.65cqw .85cqw .85cqw; border: .15cqw solid #65676b; border-radius: 1.5cqw 1.5cqw 0 0; position: relative; box-shadow: 0 1.5cqw 5cqw #21242a19; }
+.monitor-camera { position: absolute; top: .6cqw; left: 50%; width: .4cqw; height: .4cqw; border-radius: 50%; background: #0b1018; box-shadow: inset 0 0 .1cqw #768aab; }
+.monitor-screen { border-radius: .3cqw; overflow: hidden; background: #0d0b0a; }
+/* Give each shared interface the same coordinate system as its service mockup. */
+.hero-desktop-canvas { width: 108.695652%; container-type: inline-size; }
+.hero-desktop-canvas > .mk-dashboard { width: 92%; box-sizing: border-box; }
+.monitor-chin { height: 3.2cqw; border-radius: 0 0 1.3cqw 1.3cqw; background: linear-gradient(110deg,#b6b9bb,#e1e3e4 48%,#b8bbbe); display: grid; place-items: center; }
+.monitor-chin > svg { height: 1.4cqw; width: 5cqw; }
+.monitor-neck { width: 16%; height: 6cqw; margin: auto; background: linear-gradient(#919497,#d8dadd 82%); clip-path: polygon(15% 0,85% 0,100% 100%,0 100%); }
+.monitor-foot { width: 30%; height: .8cqw; margin: auto; background: linear-gradient(#e5e7e9,#a0a3a7); border-radius: 50% 50% .4cqw .4cqw; box-shadow: 0 .35cqw .7cqw #0002; }
+.device-browser { position: absolute; width: 42%; left: 0; top: 24%; background: #111214; border: .12cqw solid #56575b; border-radius: 1cqw; overflow: hidden; box-shadow: 0 1.5cqw 4cqw #35383e30; transform: perspective(1000px) rotateY(4deg); isolation: isolate; }
+.hero-browser-chrome { height: 2.8cqw; display: flex; align-items: center; gap: .45cqw; padding-inline: 1cqw; background: #242426; }
+.hero-browser-chrome > i { width: .5cqw; height: .5cqw; border-radius: 50%; background: #f77c71; }
+.hero-browser-chrome > i:nth-child(2) { background: #e8c964; }.hero-browser-chrome > i:nth-child(3) { background: #9ac6a1; }
+.hero-browser-chrome > span { color: #c5c5c8; font-size: .65cqw; background: #161719; padding: .4cqw 5cqw; margin-left: 1cqw; border-radius: .4cqw; }.hero-browser-chrome > b { font-size: 1cqw; color: #aaa; margin-left: auto; }
+.hero-landing-canvas { width: 111.111111%; container-type: inline-size; }
+.hero-landing-canvas > .mk-site { width: 90%; box-sizing: border-box; }
+.device-mobile { position: absolute; width: 16%; right: 2%; top: 11%; border: .45cqw solid #252629; border-radius: 2.8cqw; background: #f9f9f5; box-shadow: 0 0 0 .13cqw #858589, .3cqw .4cqw 0 #171719, 0 1.5cqw 4cqw #35383e30; overflow: hidden; }
+.device-mobile { scale: 1.2; transform-origin: top right; }
+.hero-mobile-canvas { width: 270.270270%; container-type: inline-size; }
+.hero-mobile-canvas > .mk-task-app { width: 37%; box-sizing: border-box; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .device-browser, .device-mobile { transition: translate .5s ease; }
+  .device-browser:hover, .device-mobile:hover { translate: 0 -7px; }
+}
+@media (max-width: 650px) {
+  .platform-showcase { margin-top: 38px; }
+  .platform-stage { aspect-ratio: 1.4 / 1; }
+  .device-monitor { width: 76%; left: 12%; }
+  .device-browser { width: 49%; top: 34%; }
+  .device-mobile { width: 18%; right: 0; top: 18%; }
+}

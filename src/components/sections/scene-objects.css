@@ -1,0 +1,15 @@
+.scene-objects { position: absolute; inset: 0; pointer-events: none; }
+.backdrop-vinyl { position: absolute; width: 29cqw; height: 29cqw; right: 2%; top: 10%; border-radius: 50%; background: repeating-radial-gradient(circle,#242326 0 .35cqw,#141416 .4cqw .55cqw); box-shadow: .5cqw 1cqw 0 #101012,1cqw 3cqw 4cqw #17171920; display: grid; place-items: center; rotate: 15deg; }
+.backdrop-vinyl > span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 12cqw; height: 12cqw; border-radius: 50%; background: #d93622; color: #fff2de; font-size: 1cqw; letter-spacing: .13cqw; text-align: center; }
+.backdrop-vinyl i { width: 1.2cqw; height: 1.2cqw; background: #131316; border-radius: 50%; margin-bottom: 1cqw; }
+.backdrop-headphones { position: absolute; left: 1%; bottom: 8%; width: 28cqw; height: 31cqw; rotate: -24deg; filter: drop-shadow(1cqw 2cqw 1cqw #17171930); }
+.headphone-band { position: absolute; inset: 0 1cqw 5cqw; border: 3cqw solid #d93622; border-bottom: 0; border-radius: 15cqw 15cqw 0 0; box-shadow: inset 0 1cqw 0 #902c23,0 -.5cqw 0 #f18363; }
+.headphone-left,.headphone-right { position: absolute; width: 6cqw; height: 13cqw; bottom: 0; border-radius: 3cqw; background: linear-gradient(90deg,#222124,#4f4948 45%,#171719); border: .7cqw solid #191719; }
+.headphone-left { left: 0; rotate: -10deg; }.headphone-right { right: 0; rotate: 10deg; }
+.backdrop-type { position: absolute; right: 2%; top: 0; width: 16cqw; padding: 1cqw 2cqw; background: #eee0d0; border-radius: 1cqw; rotate: 10deg; box-shadow: .4cqw .6cqw 0 #cbb5a1,0 1cqw 2cqw #17171915; }
+.backdrop-type b { font-size: 6cqw; font-weight: 500; line-height: 1; letter-spacing: -.4cqw; }.backdrop-type span { display: block; font-size: .7cqw; margin-top: .5cqw; }
+.backdrop-swatches { position: absolute; left: 3%; bottom: 0; display: flex; gap: .7cqw; padding: 1cqw; background: #fff9ef; border-radius: .8cqw; rotate: -8deg; box-shadow: .3cqw .6cqw 0 #d4c4b5,0 1cqw 2cqw #17171915; }
+.backdrop-swatches i { display: block; width: 5cqw; height: 7cqw; border-radius: .4cqw; background: #d93622; }.backdrop-swatches i:nth-child(2) { background: #171719; }.backdrop-swatches i:nth-child(3) { background: #eabda0; }
+.backdrop-keyboard { position: absolute; left: 4%; bottom: 2%; width: 31cqw; display: grid; grid-template-columns: repeat(8,1fr); gap: .5cqw; background: #e1d8cd; padding: 1cqw; border-radius: 1cqw; rotate: -9deg; box-shadow: .4cqw .8cqw 0 #b7ada2,0 1cqw 2cqw #17171915; }
+.backdrop-keyboard i { height: 2.4cqw; background: #fff7ec; border-radius: .3cqw; box-shadow: 0 .3cqw 0 #c7bdb2; }.backdrop-keyboard i:first-child { background: #d93622; }.backdrop-keyboard i:last-child { background: #282629; }
+.backdrop-chart { position: absolute; right: 3%; top: 0; width: 19cqw; height: 8cqw; display: flex; align-items: flex-end; gap: 1cqw; padding: 1cqw; background: #f5e5d3; border-radius: 1cqw; rotate: 8deg; box-shadow: .4cqw .5cqw 0 #d6bda5; }.backdrop-chart i { flex: 1; background: #d93622; border-radius: .4cqw .4cqw 0 0; }.backdrop-chart i:nth-child(odd) { background: #e8a083; }
