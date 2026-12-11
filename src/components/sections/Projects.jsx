@@ -22,6 +22,16 @@ const projects = [
     linkLabel: "Visitar Vem Viver Curuçá (abre em nova aba)",
   },
   {
+    name: "GoSong",
+    category: "Player de música para Android",
+    description: "Músicas, playlists e letras sincronizadas em um player para Android que acompanha seu ritmo, mesmo sem internet.",
+    url: "https://th23dev.github.io/gosong/",
+    domain: "th23dev.github.io/gosong",
+    image: "projects/gosong.jpg",
+    alt: "Página inicial do GoSong com apresentação do player de música offline para Android e telas do aplicativo.",
+    linkLabel: "Visitar GoSong (abre em nova aba)",
+  },
+  {
     name: "Terminal de Navegação Turística",
     category: "Totem turístico interativo",
     description: "Uma experiência de navegação criada para o totem da Secretaria de Turismo de Curuçá, apresentando atrações e informações úteis aos visitantes.",
